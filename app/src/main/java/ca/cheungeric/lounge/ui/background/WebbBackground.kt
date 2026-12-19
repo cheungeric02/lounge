@@ -38,6 +38,7 @@ import kotlinx.coroutines.withContext
 @get:DrawableRes
 val BgImage.drawableRes: Int?
     get() = when (this) {
+        BgImage.Orion -> R.drawable.orion_nebula
         BgImage.Cliffs -> R.drawable.webb_cosmic_cliffs
         BgImage.Pillars -> R.drawable.webb_pillars
         BgImage.Deep -> R.drawable.webb_deep_field
@@ -66,7 +67,7 @@ private object WebbBitmapCache {
     /** Uncached decode (previews/screenshot tests, where a bitmap must not outlive its render session). */
     fun decodeFresh(res: Resources, image: BgImage): ImageBitmap? {
         val id = image.drawableRes ?: return null
-        val opts = BitmapFactory.Options().apply { inSampleSize = 2 }
+        val opts = BitmapFactory.Options().apply { inSampleSize = if (image == BgImage.Orion) 1 else 2 }
         return runCatching { BitmapFactory.decodeResource(res, id, opts) }.getOrNull()?.asImageBitmap()
     }
 }

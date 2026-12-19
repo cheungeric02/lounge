@@ -8,7 +8,7 @@ class BackgroundPrefsTest {
 
     @Test fun defaults_whenMissing() {
         val s = BackgroundPrefs.fromMap(emptyMap<String, Any>())
-        assertEquals(BackgroundSettings(BgImage.Cliffs, 50, AmbientStyle.Webb), s)
+        assertEquals(BackgroundSettings(BgImage.Orion, 50, AmbientStyle.Webb), s)
     }
 
     @Test fun parsesKnownValues() {
@@ -27,9 +27,9 @@ class BackgroundPrefsTest {
     }
 
     @Test fun unknownValues_fallBack() {
-        assertEquals(BgImage.Cliffs, BackgroundPrefs.imageOf("CLIFFS"))
-        assertEquals(BgImage.Cliffs, BackgroundPrefs.imageOf(42))
-        assertEquals(BgImage.Cliffs, BackgroundPrefs.imageOf(null))
+        assertEquals(BgImage.Orion, BackgroundPrefs.imageOf("CLIFFS"))
+        assertEquals(BgImage.Orion, BackgroundPrefs.imageOf(42))
+        assertEquals(BgImage.Orion, BackgroundPrefs.imageOf(null))
         assertEquals(50, BackgroundPrefs.dimOf(40))
         assertEquals(50, BackgroundPrefs.dimOf("strong"))
         assertEquals(50, BackgroundPrefs.dimOf(null))

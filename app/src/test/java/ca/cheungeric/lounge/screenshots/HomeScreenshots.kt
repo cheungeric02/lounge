@@ -83,7 +83,7 @@ class HomeScreenshots {
         HdmiInput("extInput:hdmi?port=3", 3, "HDMI 3/ARC", "Google TV", connected = true),
         HdmiInput("extInput:hdmi?port=4", 4, "HDMI 4", "", connected = false),
     )
-    private val bg = BackgroundSettings(image = BgImage.Cliffs)
+    private val bg = BackgroundSettings(image = BgImage.Orion)
 
     private fun shot(name: String, content: @Composable () -> Unit) =
         paparazzi.snapshot(name) {
@@ -124,7 +124,7 @@ class HomeScreenshots {
     }
 
     @Test
-    fun ambient() = shot("4_screensaver") { AmbientScreen(weather, photo = BgImage.Cliffs) }
+    fun ambient() = shot("4_screensaver") { AmbientScreen(weather, photo = BgImage.Orion) }
 
     @Test
     fun homePillars() = shot("5_home_pillars") {

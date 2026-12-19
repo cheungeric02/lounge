@@ -1,7 +1,7 @@
 package ca.cheungeric.lounge.ui.patchnotes
 
 /** Integer build number. Single source of truth: Gradle reads this line for versionCode/versionName. */
-const val APP_VERSION = 13
+const val APP_VERSION = 14
 
 data class PatchNote(
     val v: Int,
@@ -12,6 +12,14 @@ data class PatchNote(
 
 /** Newest first. Add an entry every release and bump [APP_VERSION]. */
 val PATCH_NOTES = listOf(
+    PatchNote(
+        14,
+        "2026-12-19",
+        "Orion Nebula background",
+        listOf(
+            "Home now shows an Orion Nebula photo by default. The Webb photos are still in Settings → Background.",
+        ),
+    ),
     PatchNote(
         13,
         "2026-11-13",

@@ -118,6 +118,7 @@
     <string name="input_switch_failed">Couldn\'t switch to %1$s</string>
     <string name="settings_background">Background</string>
     <string name="settings_bg_photo">Photo</string>
+    <string name="settings_bg_orion">Orion Nebula</string>
     <string name="settings_bg_cliffs">Cosmic Cliffs</string>
     <string name="settings_bg_pillars">Pillars of Creation</string>
     <string name="settings_bg_deep">Deep Field</string>
@@ -129,5 +130,5 @@
     <string name="settings_ambient_style">Style</string>
     <string name="settings_ambient_style_webb">Webb photo</string>
     <string name="settings_ambient_style_black">Black</string>
-    <string name="settings_about_photos">Background photos: NASA, ESA, CSA, STScI (ESA/Webb, CC BY 4.0)</string>
+    <string name="settings_about_photos">Background photos: NASA, ESA, CSA, STScI (ESA/Webb, CC BY 4.0); Orion Nebula: NASA</string>
 </resources>

@@ -59,8 +59,9 @@
   - `Glyphs.kt` — Canvas gear + weather icons (no icon library)
   - `HomePreviews.kt` — TV_1080p previews with fake data
 - `app/src/main/java/ca/cheungeric/lounge/ui/background/` — v6 backgrounds:
-  - `BackgroundPrefs.kt` — BgImage (cliffs/pillars/deep/black), AmbientStyle (webb/black), BackgroundSettings, lounge_prefs `lounge_bgImage` / `lounge_bgDim` (30/50/70) / `lounge_ambientStyle` read/write + pure parsers
+  - `BackgroundPrefs.kt` — BgImage (orion/cliffs/pillars/deep/black), AmbientStyle (webb/black), BackgroundSettings, lounge_prefs `lounge_bgImage` / `lounge_bgDim` (30/50/70) / `lounge_ambientStyle` read/write + pure parsers
   - `WebbBackground.kt` — one-entry decoded photo cache (inSampleSize 2), WebbBackdrop (photo + dim scrim + bottom gradient + radial tint glow), KenBurnsBackdrop (ambient drift)
+- `app/src/main/res/drawable-nodpi/orion_nebula.jpg` — v14 default Home photo (Orion Nebula, cropped 1188x668, decoded at full size)
 - `app/src/main/res/drawable-nodpi/webb_cosmic_cliffs.jpg`, `webb_pillars.jpg`, `webb_deep_field.jpg` — v6 Webb photos (NASA, ESA, CSA, STScI; CC BY 4.0)
 - `app/src/test/java/ca/cheungeric/lounge/ui/background/BackgroundPrefsTest.kt` — v6 prefs parsing
 - `app/src/main/java/ca/cheungeric/lounge/ui/ambient/` — v5 ambient screen:

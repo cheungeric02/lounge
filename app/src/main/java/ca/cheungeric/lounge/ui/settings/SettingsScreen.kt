@@ -388,6 +388,7 @@ private fun BackgroundSection(bg: BackgroundSettings, onChange: (BackgroundSetti
             LoungeButton(
                 stringResource(
                     when (img) {
+                        BgImage.Orion -> R.string.settings_bg_orion
                         BgImage.Cliffs -> R.string.settings_bg_cliffs
                         BgImage.Pillars -> R.string.settings_bg_pillars
                         BgImage.Deep -> R.string.settings_bg_deep

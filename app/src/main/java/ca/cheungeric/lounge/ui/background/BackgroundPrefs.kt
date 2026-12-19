@@ -6,6 +6,7 @@ import ca.cheungeric.lounge.ui.patchnotes.WhatsNewStore
 
 /** Home/ambient background photo (SPEC "v6 → Background"). [key] is the stored value. */
 enum class BgImage(val key: String) {
+    Orion("orion"),
     Cliffs("cliffs"),
     Pillars("pillars"),
     Deep("deep"),
@@ -20,7 +21,7 @@ enum class AmbientStyle(val key: String) {
 
 /** Resolved background settings; [dim] is the scrim strength in percent (30, 50 or 70). */
 data class BackgroundSettings(
-    val image: BgImage = BgImage.Cliffs,
+    val image: BgImage = BgImage.Orion,
     val dim: Int = BackgroundPrefs.DEFAULT_DIM,
     val ambientStyle: AmbientStyle = AmbientStyle.Webb,
 ) {
@@ -36,11 +37,12 @@ object BackgroundPrefs {
     const val KEY_IMAGE = "lounge_bgImage"
     const val KEY_DIM = "lounge_bgDim"
     const val KEY_AMBIENT_STYLE = "lounge_ambientStyle"
+    const val KEY_MIGRATED_V14 = "lounge_bgMigratedV14"
 
     const val DEFAULT_DIM = 50
     val DIM_LEVELS = listOf(30, 50, 70)
 
-    fun imageOf(value: Any?): BgImage = BgImage.entries.firstOrNull { it.key == value } ?: BgImage.Cliffs
+    fun imageOf(value: Any?): BgImage = BgImage.entries.firstOrNull { it.key == value } ?: BgImage.Orion
 
     fun dimOf(value: Any?): Int {
         val n = when (value) {
@@ -62,7 +64,17 @@ object BackgroundPrefs {
         ambientStyle = ambientStyleOf(map[KEY_AMBIENT_STYLE]),
     )
 
+    /** v14: one-time move from the old default (Cliffs) to Orion; other saved choices are kept. */
+    private fun migrateV14(context: Context) {
+        val p = prefs(context)
+        if (p.getBoolean(KEY_MIGRATED_V14, false)) return
+        val e = p.edit().putBoolean(KEY_MIGRATED_V14, true)
+        if (p.getString(KEY_IMAGE, null) == BgImage.Cliffs.key) e.putString(KEY_IMAGE, BgImage.Orion.key)
+        e.apply()
+    }
+
     fun read(context: Context): BackgroundSettings = try {
+        migrateV14(context)
         fromMap(prefs(context).all)
     } catch (_: Throwable) {
         BackgroundSettings()
