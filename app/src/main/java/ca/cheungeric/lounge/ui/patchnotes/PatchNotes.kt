@@ -1,7 +1,7 @@
 package ca.cheungeric.lounge.ui.patchnotes
 
 /** Integer build number. Single source of truth: Gradle reads this line for versionCode/versionName. */
-const val APP_VERSION = 14
+const val APP_VERSION = 15
 
 data class PatchNote(
     val v: Int,
@@ -12,6 +12,14 @@ data class PatchNote(
 
 /** Newest first. Add an entry every release and bump [APP_VERSION]. */
 val PATCH_NOTES = listOf(
+    PatchNote(
+        15,
+        "2026-12-19",
+        "Photo credit",
+        listOf(
+            "Settings → About now credits the Orion Nebula image to NASA, STScI and Caltech/IPAC (Roman Space Telescope).",
+        ),
+    ),
     PatchNote(
         14,
         "2026-12-19",
