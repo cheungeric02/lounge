@@ -17,6 +17,7 @@ Android TV home-screen app. Kotlin 2.0 + Jetpack Compose + androidx.tv material,
 - Never add kid/parental features, and never add stream scraping/debrid/torrent features.
 - Don't touch the manifest unless your task says so; T1 declares everything up front.
 - Workers don't commit or push; update `filemap.md` when adding/moving files.
+- Feature freeze: no new features until the on-device verification pass (ADB; TV v7-v15, phone builds 21-26) is done.
 
 ## Docs
 - `docs/SPEC.md` — what to build (design tokens, flows, versioning rules)
