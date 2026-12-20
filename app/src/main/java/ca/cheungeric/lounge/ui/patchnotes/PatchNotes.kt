@@ -1,7 +1,7 @@
 package ca.cheungeric.lounge.ui.patchnotes
 
 /** Integer build number. Single source of truth: Gradle reads this line for versionCode/versionName. */
-const val APP_VERSION = 15
+const val APP_VERSION = 16
 
 data class PatchNote(
     val v: Int,
@@ -12,6 +12,26 @@ data class PatchNote(
 
 /** Newest first. Add an entry every release and bump [APP_VERSION]. */
 val PATCH_NOTES = listOf(
+    PatchNote(
+        16,
+        "2026-12-19",
+        "Tidier Settings, box volume",
+        listOf(
+            "Settings sections now fold open and closed (only Updates starts open).",
+            "Text fields no longer open the keyboard just by scrolling past; press OK on a field to type.",
+            "Phone volume now changes the Chromecast box volume instead of the TV speaker.",
+        ),
+    ),
+    PatchNote(
+        16,
+        "2026-12-19",
+        "Tidier Settings, box volume",
+        listOf(
+            "Settings sections now fold open and closed (only Updates starts open).",
+            "Text fields no longer open the keyboard just by scrolling past; press OK on a field to type.",
+            "Phone volume now changes the Chromecast box volume instead of the TV speaker.",
+        ),
+    ),
     PatchNote(
         15,
         "2026-12-19",

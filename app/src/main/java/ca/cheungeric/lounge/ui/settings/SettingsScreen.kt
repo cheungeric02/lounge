@@ -1,6 +1,12 @@
 package ca.cheungeric.lounge.ui.settings
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.text.BasicTextField
@@ -116,7 +122,7 @@ fun SettingsScreen(
             color = LoungeColors.OnSurface,
         )
 
-        Section(stringResource(R.string.settings_updates)) {
+        Section(stringResource(R.string.settings_updates), startOpen = true) {
             Text(
                 stringResource(R.string.settings_current_version, appVersion),
                 style = MaterialTheme.typography.titleLarge,
@@ -234,7 +240,7 @@ fun SettingsScreen(
             }
         }
 
-        Section(title = null) {
+        Section("Patch Notes") {
             PatchNotesList(PATCH_NOTES, appVersion, Modifier.widthIn(max = 960.dp))
         }
 
@@ -524,10 +530,26 @@ private fun SettingsTextField(
     keyboardType: KeyboardType,
     mask: Boolean,
 ) {
+    // v16: D-pad focus alone must not pop the keyboard (it did on every scroll past the field).
+    // The wrapper takes focus; OK / tap puts the real field into edit mode, which opens the keyboard.
+    var editing by remember { mutableStateOf(false) }
+    val wrapFocus = remember { FocusRequester() }
+    val fieldFocus = remember { FocusRequester() }
     val interaction = remember { MutableInteractionSource() }
-    val focused by interaction.collectIsFocusedAsState()
+    val innerFocused by interaction.collectIsFocusedAsState()
+    val wrapInteraction = remember { MutableInteractionSource() }
+    val wrapFocused by wrapInteraction.collectIsFocusedAsState()
+    val focused = innerFocused || wrapFocused
+    LaunchedEffect(editing) { if (editing) runCatching { fieldFocus.requestFocus() } }
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(label, style = MaterialTheme.typography.titleMedium, color = LoungeColors.OnSurfaceVariant)
+        Box(
+            Modifier
+                .widthIn(min = 420.dp, max = 560.dp)
+                .focusRequester(wrapFocus)
+                .springFocus(focused, cornerRadius = LoungeShapes.Medium)
+                .clickable(interactionSource = wrapInteraction, indication = null) { editing = true },
+        ) {
         BasicTextField(
             value = value,
             onValueChange = { v -> onValueChange(v.filterNot { it == '\n' || it == '\r' }.take(128)) },
@@ -539,14 +561,21 @@ private fun SettingsTextField(
                 autoCorrectEnabled = false,
                 imeAction = ImeAction.Done,
             ),
-            visualTransformation = if (mask && !focused && value.isNotEmpty()) BulletMask else VisualTransformation.None,
+            keyboardActions = KeyboardActions(onDone = {
+                editing = false
+                runCatching { wrapFocus.requestFocus() }
+            }),
+            visualTransformation = if (mask && !innerFocused && value.isNotEmpty()) BulletMask else VisualTransformation.None,
             interactionSource = interaction,
             modifier = Modifier
-                .widthIn(min = 420.dp, max = 560.dp)
-                .springFocus(focused, cornerRadius = LoungeShapes.Medium)
+                .fillMaxWidth()
+                .focusRequester(fieldFocus)
+                .focusProperties { canFocus = editing }
+                .onFocusChanged { if (!it.isFocused && editing) editing = false }
                 .background(LoungeColors.SurfaceVariant, LoungeShapes.MediumShape)
                 .padding(horizontal = 20.dp, vertical = 12.dp),
         )
+        }
     }
 }
 
@@ -578,9 +607,16 @@ internal fun remoteStatusText(status: RemoteStatus): Int = when (status) {
     RemoteStatus.Off -> R.string.settings_remote_status_off
 }
 
-/** Tonal card with an optional heading. */
+/**
+ * Tonal card with a heading that toggles it open/closed (v16: collapsed by default so Settings is a
+ * short list). OK on the heading expands it; the body is not composed while collapsed, so D-pad
+ * Down skips straight to the next heading.
+ */
 @Composable
-private fun Section(title: String?, content: @Composable ColumnScope.() -> Unit) {
+private fun Section(title: String, startOpen: Boolean = false, content: @Composable ColumnScope.() -> Unit) {
+    var open by rememberSaveable(title) { mutableStateOf(startOpen) }
+    val interaction = remember { MutableInteractionSource() }
+    val focused by interaction.collectIsFocusedAsState()
     Column(
         Modifier
             .widthIn(max = 1000.dp)
@@ -589,10 +625,27 @@ private fun Section(title: String?, content: @Composable ColumnScope.() -> Unit)
             .padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        if (title != null) {
-            Text(title, style = MaterialTheme.typography.headlineSmall, color = LoungeColors.OnSurface)
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .springFocus(focused, cornerRadius = LoungeShapes.Medium)
+                .clickable(interactionSource = interaction, indication = null) { open = !open }
+                .padding(vertical = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                title,
+                style = MaterialTheme.typography.headlineSmall,
+                color = LoungeColors.OnSurface,
+                modifier = Modifier.weight(1f),
+            )
+            Text(
+                if (open) "▾" else "▸",
+                style = MaterialTheme.typography.headlineSmall,
+                color = if (focused) LoungeColors.Primary else LoungeColors.OnSurfaceVariant,
+            )
         }
-        content()
+        if (open) content()
     }
 }
 
