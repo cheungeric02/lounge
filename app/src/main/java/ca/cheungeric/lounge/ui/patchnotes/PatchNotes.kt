@@ -1,7 +1,7 @@
 package ca.cheungeric.lounge.ui.patchnotes
 
 /** Integer build number. Single source of truth: Gradle reads this line for versionCode/versionName. */
-const val APP_VERSION = 16
+const val APP_VERSION = 17
 
 data class PatchNote(
     val v: Int,
@@ -12,6 +12,14 @@ data class PatchNote(
 
 /** Newest first. Add an entry every release and bump [APP_VERSION]. */
 val PATCH_NOTES = listOf(
+    PatchNote(
+        17,
+        "2026-12-24",
+        "Volume back on the TV",
+        listOf(
+            "Phone volume and mute control the TV speaker again, as before v16.",
+        ),
+    ),
     PatchNote(
         16,
         "2026-12-19",
